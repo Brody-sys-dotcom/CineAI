@@ -19,3 +19,6 @@ This is a replacement website package for the existing CineAI GitHub Pages repos
 - CineAI does not host or stream copyrighted movies.
 - AI Movie Studio is an offline template-based story and storyboard creator, not a connected generative AI model. The player presents animated scene cards and narration text, not full generated video footage.
 - No account, API token, email, or notification permission is required for these features.
+
+## Policy and information pages
+The update includes `terms.html`, `privacy.html`, and `about.html`, linked from the site footer. Review these draft policies before publishing, especially if the project later adds accounts, analytics, external AI services, advertising, or user uploads.
