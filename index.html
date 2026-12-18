@@ -3,30 +3,51 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#100d1d"><meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="CineAI">
 <link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icon-180.png">
-<link rel="stylesheet" href="styles.css"><title>CineAI — Discover your next watch</title>
+<title>CineAI 3.0</title><link rel="stylesheet" href="styles.css">
 </head>
 <body>
-<header class="top"><a class="brand" href="#"><span class="mark">C</span><span>Cine<span>AI</span></span></a>
-<div class="top-actions"><button id="settingsBtn" class="ghost">API settings</button><button id="watchlistBtn" class="ghost">My list <b id="listCount">0</b></button></div></header>
+<header class="top">
+  <div class="brand"><div class="logo">C</div><div><b>CineAI</b><small>YOUR MOVIE UNIVERSE</small></div></div>
+  <button id="themeBtn" class="iconbtn" aria-label="Toggle theme">◐</button>
+</header>
+<nav class="tabs" id="tabs">
+  <button class="tab active" data-tab="movies">Movies</button><button class="tab" data-tab="shows">TV Shows</button>
+  <button class="tab" data-tab="trending">Discover</button><button class="tab" data-tab="watchlist">Watchlist</button>
+  <button class="tab" data-tab="studio">AI Movie Studio</button>
+</nav>
 <main>
-<section class="hero"><div class="hero-copy"><p class="eyebrow">YOUR PERSONAL ENTERTAINMENT GUIDE</p><h1>Find your next<br><em>favorite story.</em></h1><p>Explore movies and TV series, discover where to watch, and build your own watchlist.</p>
-<div class="search"><span>⌕</span><input id="searchInput" placeholder="Search movies, shows, people…" autocomplete="off"><button id="searchBtn">Search</button></div>
-<p id="status" class="status">Connect a free TMDB API key in API settings to load the live catalog.</p></div><div class="hero-art"><div class="orbit o1"></div><div class="orbit o2"></div><div class="poster-stack"><div class="poster p1">CINEMA<br><small>BEYOND</small></div><div class="poster p2">NEW<br>WORLDS</div><div class="poster p3">NEXT<br>CHAPTER</div></div></div></section>
-<nav class="tabs"><button class="tab active" data-kind="movie">Movies</button><button class="tab" data-kind="tv">TV Shows</button><button class="tab" data-kind="all">Trending</button><button class="tab" data-kind="watchlist">My Watchlist</button><button class="tab" data-kind="studio">AI Studio</button></nav>
-<section id="studioPanel" class="studio-panel hidden">
-<p class="eyebrow">CREATE SOMETHING ORIGINAL</p><h2>AI Story Studio</h2>
-<p class="studio-intro">Turn a starting idea into a movie concept, character, or scene outline. This built-in writing tool works locally; it does not generate video.</p>
-<label for="ideaType">What are you creating?</label><select id="ideaType"><option value="concept">Movie concept</option><option value="character">Character profile</option><option value="scene">Scene outline</option><option value="trailer">Trailer script</option></select>
-<label for="ideaInput">Your idea</label><textarea id="ideaInput" placeholder="Example: An explorer discovers a hidden city beneath an icy moon…"></textarea>
-<button id="generateIdea" class="primary">Create draft</button><div id="ideaOutput" class="idea-output hidden"></div>
+<section id="catalogView">
+  <div class="hero"><div><span class="eyebrow">CINEAI 3.0</span><h1>Find your next<br><em>favorite story.</em></h1><p>A built-in catalog. No API token or account needed.</p></div><div class="hero-art">▶</div></div>
+  <div class="searchline"><input id="search" type="search" placeholder="Search titles, genres, or descriptions…"><button id="clearSearch">Clear</button></div>
+  <div class="filters" id="filters"><button class="filter active" data-filter="All">All</button><button class="filter" data-filter="Action">Action</button><button class="filter" data-filter="Adventure">Adventure</button><button class="filter" data-filter="Animation">Animation</button><button class="filter" data-filter="Comedy">Comedy</button><button class="filter" data-filter="Drama">Drama</button><button class="filter" data-filter="Sci-Fi">Sci-Fi</button></div>
+  <div class="sectionhead"><div><h2 id="catalogTitle">Popular Movies</h2><p id="resultCount">A hand-picked starter collection</p></div><select id="sort"><option value="featured">Featured</option><option value="az">A–Z</option><option value="rating">Highest rated</option></select></div>
+  <div class="grid" id="catalog"></div>
+  <p class="footnote">CineAI's built-in catalog is a starter collection, not a complete list of every film or streaming service. Availability and ratings can change.</p>
 </section>
-<section class="section-head"><div><p class="eyebrow">EXPLORE</p><h2 id="sectionTitle">Popular movies</h2></div><select id="region"><option value="US">United States</option><option value="CA">Canada</option><option value="GB">United Kingdom</option><option value="AU">Australia</option></select></section>
-<div id="filters" class="filters"><button class="chip selected" data-list="popular">Popular</button><button class="chip" data-list="trending">Trending</button><button class="chip" data-list="top_rated">Top rated</button><button class="chip" data-list="upcoming">Coming soon</button></div>
-<section id="grid" class="grid"><div class="empty"><div class="spinner"></div><h3>Ready when you are</h3><p>Add your TMDB API key to load a live catalog of movies and series.</p></div></section>
-<section class="credits"><b>About the catalog</b><p>This product uses the TMDB API but is not endorsed or certified by TMDB. Streaming availability is supplied through TMDB/JustWatch where available. Availability and links vary by country. CineAI does not host or stream films.</p></section>
+<section id="studioView" class="hidden">
+  <div class="studiohero"><span class="eyebrow">CINEAI ORIGINALS</span><h1>Make a story<br><em>come alive.</em></h1><p>Create a short original movie experience from your own idea. No API token required.</p></div>
+  <div class="studioform">
+    <label>Movie title<input id="movieTitle" maxlength="60" placeholder="The Last Lighthouse"></label>
+    <label>What is it about?<textarea id="movieIdea" rows="3" maxlength="500" placeholder="A young inventor discovers a mysterious signal beneath the ocean…"></textarea></label>
+    <div class="two"><label>Genre<select id="genre"><option>Adventure</option><option>Sci-Fi</option><option>Fantasy</option><option>Mystery</option><option>Comedy</option><option>Drama</option><option>Horror (mild suspense)</option></select></label><label>Length<select id="length"><option value="4">4 scenes</option><option value="6" selected>6 scenes</option><option value="8">8 scenes</option></select></label></div>
+    <button id="createMovie" class="primary">Create my movie</button>
+    <p class="smallnote">This creates an original scripted storyboard with animated scene cards and narration text. It does not generate photorealistic video or use a live AI model.</p>
+  </div>
+  <div id="movieOutput" class="hidden">
+    <div class="playerhead"><div><span class="eyebrow">YOUR ORIGINAL</span><h2 id="outputTitle"></h2></div><button id="editMovie" class="secondary">Edit story</button></div>
+    <div class="player" id="player">
+      <div class="scenevisual" id="sceneVisual"><div class="scene-glow"></div><div class="scene-symbol">✦</div><div class="scene-caption" id="sceneCaption"></div></div>
+      <div class="playercontrols"><button id="prevScene">←</button><span id="sceneCount">Scene 1 of 6</span><button id="nextScene">→</button><button id="playMovie" class="primary">▶ Play</button></div>
+      <div class="progress"><div id="progressFill"></div></div>
+      <h3 id="sceneTitle"></h3><p id="sceneText"></p>
+    </div>
+    <div class="actions"><button id="restartMovie" class="secondary">Replay</button><button id="saveMovie" class="secondary">Save to My Stories</button></div>
+  </div>
+  <div class="savedstories"><h2>My Stories</h2><div id="savedStories" class="storylist">No saved stories yet.</div></div>
+</section>
+<section id="detailModal" class="modal hidden"><div class="modalbox"><button id="closeModal" class="close">×</button><div id="detailContent"></div></div></section>
 </main>
-<div id="modal" class="modal hidden"><div class="modal-card"><button class="close" id="closeModal">×</button><div id="modalContent"></div></div></div>
-<div id="settings" class="modal hidden"><div class="modal-card settings-card"><button class="close" id="closeSettings">×</button><p class="eyebrow">CONNECT YOUR CATALOG</p><h2>TMDB API settings</h2><p>TMDB provides movie, TV, poster, and provider data. For non-commercial personal use, its API is free subject to its terms and attribution rules.</p><label for="apiToken">TMDB Read Access Token</label><textarea id="apiToken" placeholder="Paste your TMDB API Read Access Token here"></textarea><label for="defaultRegion">Country for streaming availability</label><select id="defaultRegion"><option value="US">United States</option><option value="CA">Canada</option><option value="GB">United Kingdom</option><option value="AU">Australia</option></select><div class="button-row"><button id="saveSettings" class="primary">Save on this device</button><a target="_blank" rel="noopener" href="https://www.themoviedb.org/settings/api">Get a TMDB API key</a></div><p class="small">Your token is stored only in this browser on this device. Do not paste it into GitHub files or share it with anyone. TMDB's API registration may be easier on a computer.</p></div></div>
-<script src="app.js"></script></body></html>
+<footer>© CineAI · Built-in demo catalog · No account required</footer>
+<script src="app.js"></script>
+</body></html>
