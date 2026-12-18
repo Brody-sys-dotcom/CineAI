@@ -1,40 +1,63 @@
-const movies = [
- {id:1,title:"Interstellar",year:2014,genre:"Sci-Fi",rating:"PG-13",runtime:"2h 49m",tone:"space",desc:"A team travels beyond this galaxy to find a future for humanity.",detail:"A science-fiction epic about exploration, family, and the unknown. A strong pick for viewers who enjoy ambitious ideas and emotional storytelling."},
- {id:2,title:"Spider-Man: Into the Spider-Verse",year:2018,genre:"Animation",rating:"PG",runtime:"1h 57m",tone:"web",desc:"A teenager discovers that more than one hero can wear the mask.",detail:"A visually inventive animated adventure with energetic pacing, humor, and a story about finding confidence."},
- {id:3,title:"The Lord of the Rings: The Fellowship of the Ring",year:2001,genre:"Adventure",rating:"PG-13",runtime:"2h 58m",tone:"fantasy",desc:"An unlikely fellowship begins a dangerous journey across Middle-earth.",detail:"A detailed fantasy world, memorable characters, and a large-scale quest make this a classic adventure choice."},
- {id:4,title:"The Martian",year:2015,genre:"Sci-Fi",rating:"PG-13",runtime:"2h 24m",tone:"mars",desc:"An astronaut uses science and persistence to survive on Mars.",detail:"A clever survival story that mixes engineering, problem-solving, and humor."},
- {id:5,title:"Coco",year:2017,genre:"Animation",rating:"PG",runtime:"1h 45m",tone:"coco",desc:"A music-loving boy journeys into a colorful world of family history.",detail:"A heartfelt animated story centered on family, memory, music, and discovering where you come from."},
- {id:6,title:"The Truman Show",year:1998,genre:"Drama",rating:"PG",runtime:"1h 43m",tone:"truman",desc:"A man begins to question the world that surrounds him.",detail:"A thoughtful, funny drama about curiosity, freedom, and questioning what seems normal."},
- {id:7,title:"Jurassic Park",year:1993,genre:"Adventure",rating:"PG-13",runtime:"2h 7m",tone:"dino",desc:"A theme park of cloned dinosaurs becomes a fight for survival.",detail:"A landmark adventure with scientific wonder, suspense, and memorable creature effects."},
- {id:8,title:"How to Train Your Dragon",year:2010,genre:"Animation",rating:"PG",runtime:"1h 38m",tone:"dragon",desc:"A young Viking forms an unexpected bond with a dragon.",detail:"An uplifting fantasy adventure about empathy, courage, and challenging old assumptions."}
-];
-const palettes={space:["#172c64","#b15b8a"],web:["#1a3b68","#d75c8a"],fantasy:["#28504a","#a27b50"],mars:["#8c4435","#e7a05d"],coco:["#60376b","#e39a44"],truman:["#316b82","#b4c4c6"],dino:["#254c3c","#b2a35a"],dragon:["#3d4d78","#d18a62"]};
-let activeFilter="All", selectedTask="movie concept", watchlist=JSON.parse(localStorage.getItem("cineai-watchlist")||"[]"), universe=JSON.parse(localStorage.getItem("cineai-universe")||"[]"), lastOutput="";
-const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
-function toast(message){const el=$("#toast");el.textContent=message;el.classList.add("show");setTimeout(()=>el.classList.remove("show"),2400)}
-function saveData(){localStorage.setItem("cineai-watchlist",JSON.stringify(watchlist));localStorage.setItem("cineai-universe",JSON.stringify(universe));$("#watch-count").textContent=watchlist.length}
-function go(view){$$(".view").forEach(v=>v.classList.toggle("active",v.id==="view-"+view));$$(".nav-item").forEach(n=>n.classList.toggle("active",n.dataset.view===view));$("#breadcrumb").innerHTML=({home:"Discover",studio:"AI Studio",watchlist:"My Watchlist",universe:"My Universe"}[view]||"Discover")+" <span>/</span> Workspace";if(view==="watchlist")renderWatchlist();if(view==="universe")renderUniverse();window.scrollTo({top:0,behavior:"smooth"})}
-function card(movie){const colors=palettes[movie.tone];const saved=watchlist.includes(movie.id);return `<article class="movie-card"><div class="movie-art" style="background:radial-gradient(circle at 72% 25%,${colors[1]},transparent 42%),linear-gradient(145deg,${colors[0]},#11121c)"><span class="art-tag">${movie.genre.toUpperCase()}</span><div class="art-title">${movie.title.toUpperCase()}</div></div><div class="card-body"><div class="card-meta"><span>${movie.year} · ${movie.rating}</span><span>${movie.runtime}</span></div><h3>${movie.title}</h3><p>${movie.desc}</p><div class="card-actions"><button data-details="${movie.id}">Details</button><button class="save ${saved?"saved":""}" data-save="${movie.id}">${saved?"✓ Saved":"+ Watchlist"}</button></div></div></article>`}
-function renderMovies(){const q=$("#movie-search").value.toLowerCase();const found=movies.filter(m=>(activeFilter==="All"||m.genre===activeFilter)&&(m.title+" "+m.genre+" "+m.desc).toLowerCase().includes(q));$("#movie-grid").innerHTML=found.map(card).join("")||'<div class="empty-state">No titles match that search.</div>';bindCards("#movie-grid")}
-function bindCards(root){$$(root+" [data-save]").forEach(b=>b.onclick=()=>toggleSave(+b.dataset.save));$$(root+" [data-details]").forEach(b=>b.onclick=()=>showDetails(+b.dataset.details))}
-function toggleSave(id){watchlist=watchlist.includes(id)?watchlist.filter(x=>x!==id):[...watchlist,id];saveData();renderMovies();renderWatchlist();toast(watchlist.includes(id)?"Added to your watchlist":"Removed from your watchlist")}
-function renderWatchlist(){const list=movies.filter(m=>watchlist.includes(m.id));$("#watch-grid").innerHTML=list.map(card).join("");$("#watch-empty").style.display=list.length?"none":"block";bindCards("#watch-grid")}
-function showDetails(id){const m=movies.find(x=>x.id===id);$("#dialog-content").innerHTML=`<div class="eyebrow">MOVIE DETAILS</div><h2>${m.title}</h2><div class="dialog-meta">${m.year} · ${m.genre} · ${m.rating} · ${m.runtime}</div><p>${m.detail}</p><p><strong>Why it stands out:</strong> ${m.desc}</p><button class="primary-button" id="dialog-save">${watchlist.includes(id)?"Remove from watchlist":"Add to watchlist"}</button>`;$("#movie-dialog").showModal();$("#dialog-save").onclick=()=>{toggleSave(id);$("#movie-dialog").close()}}
-function renderUniverse(){const list=$("#universe-list");list.innerHTML=universe.map((u,i)=>`<div class="universe-item"><strong>${escapeHtml(u.title||"Untitled concept")}</strong><p>${escapeHtml(u.output)}</p><button class="secondary-button" data-delete="${i}">Remove</button></div>`).join("");$$("[data-delete]").forEach(b=>b.onclick=()=>{universe.splice(+b.dataset.delete,1);saveData();renderUniverse()})}
-function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
-function selectTask(task){selectedTask=task;$$(".tool-card").forEach(b=>b.classList.toggle("selected",b.dataset.task===task));$("#prompt-label").textContent=({ "movie concept":"Describe your movie idea","character profiles":"Describe the characters you want to create","scene outline":"Describe the scene you want to build","trailer script":"Describe the movie trailer","movie poster prompt":"Describe the poster's movie and visual mood","cinematic universe plan":"Describe the world and connected stories"}[task]||"Describe your idea")}
-const surpriseIdeas=["A deep-sea research station discovers a signal that seems to be answering questions before anyone asks them. Make it a mystery adventure.","A young inventor finds a map hidden inside an old radio. Every location on it appears only during a thunderstorm.","In a world where people can visit memories as places, one explorer discovers a memory that belongs to nobody.","A small town builds a robot to help with everyday work, but the robot becomes fascinated by the stories people tell."];
-function demoOutput(task,prompt){const idea=prompt.trim();const title=idea.split(/[.!?]/)[0].split(" ").slice(0,6).join(" ")||"The Unknown";return `TITLE: ${title}\n\nLOGLINE\nWhen an unexpected discovery changes everything, an unlikely group must work together, confront what they believe, and decide what kind of future they want.\n\nSTORY DIRECTION\nACT I — Establish the world, introduce the central character, and reveal the discovery that disrupts ordinary life.\n\nACT II — The characters investigate. Their first plan fails, relationships are tested, and a new piece of information changes the stakes.\n\nACT III — The central character makes a difficult choice. The conflict reaches a satisfying conclusion while leaving room for a possible sequel.\n\nVISUAL STYLE\nAtmospheric environments, deliberate camera movement, memorable silhouettes, and a distinct visual palette that evolves with the story.\n\nNEXT STEP\nDevelop the main character's motivation, define the central obstacle, and decide what emotional idea the ending should leave with the audience.\n\n— Demo draft. Connect an AI API to generate a response tailored to your full prompt.`}
-async function generate(){const prompt=$("#creative-prompt").value.trim();if(!prompt){toast("Enter a brief to get started.");return}const btn=$("#generate-btn");btn.disabled=true;btn.textContent="Generating…";await new Promise(resolve=>setTimeout(resolve,350));lastOutput=demoOutput(selectedTask,prompt);renderResult(lastOutput,true);btn.disabled=false;btn.innerHTML='✦ Generate <span>→</span>';toast("Demo draft created. Live AI requires a separate AI service.")}
-function renderResult(output,isDemo){area=$("#result-area");area.innerHTML=`<div class="result-title">✦ Your creative draft ${isDemo?'<span class="model-pill">DEMO MODE</span>':""}</div><div class="result-content">${escapeHtml(output)}</div><div class="result-buttons"><button id="copy-result">Copy draft</button><button id="save-universe">Save to My Universe</button></div>`;$("#copy-result").onclick=async()=>{try{await navigator.clipboard.writeText(output);toast("Draft copied")}catch{toast("Clipboard access unavailable")}};$("#save-universe").onclick=()=>{universe.unshift({title:output.match(/^TITLE: (.+)$/m)?.[1]||"Untitled concept",output});saveData();toast("Saved to My Universe")}}
-$$("[data-view]").forEach(b=>b.addEventListener("click",()=>go(b.dataset.view)));
-$("#filters").addEventListener("click",e=>{const b=e.target.closest("[data-filter]");if(!b)return;activeFilter=b.dataset.filter;$$(".filter").forEach(x=>x.classList.toggle("active",x===b));renderMovies()});
-$("#movie-search").addEventListener("input",renderMovies);
-$("#explore-btn").onclick=()=>$("#movies-section").scrollIntoView({behavior:"smooth"});
-$$(".tool-card").forEach(b=>b.onclick=()=>selectTask(b.dataset.task));
-$("#generate-btn").onclick=generate;
-$("#surprise-btn").onclick=()=>{$("#creative-prompt").value=surpriseIdeas[Math.floor(Math.random()*surpriseIdeas.length)];toast("A new story spark is ready")};
-$("#close-dialog").onclick=()=>$("#movie-dialog").close();
-$("#help-btn").onclick=()=>$("#help-dialog").showModal();
-$("#close-help").onclick=()=>$("#help-dialog").close();
-saveData();renderMovies();renderWatchlist();
+const API="https://api.themoviedb.org/3", IMG="https://image.tmdb.org/t/p/w500";
+const $=s=>document.querySelector(s);let token=localStorage.getItem("cineai_tmdb_token")||"",kind="movie",list="popular",page=1,watch=JSON.parse(localStorage.getItem("cineai_watchlist")||"[]"),results=[];
+const grid=$("#grid"),status=$("#status");
+function headers(){return {Authorization:"Bearer "+token,accept:"application/json"}}
+function titleOf(x,k){return k==="tv"?(x.name||"Untitled"):(x.title||"Untitled")}
+function yearOf(x,k){return ((k==="tv"?x.first_air_date:x.release_date)||"").slice(0,4)}
+function esc(s=""){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function updateCount(){$("#listCount").textContent=watch.length}
+function empty(msg){grid.innerHTML=`<div class="empty"><h3>${esc(msg)}</h3><p>Try another search or check your API settings.</p></div>`}
+async function request(path){const r=await fetch(API+path,{headers:headers()});if(!r.ok){let t=await r.text();throw Error(r.status===401?"That API token wasn't accepted. Check it in API settings.":`TMDB request failed (${r.status}).`)}return r.json()}
+async function load(){
+ if(!token){empty("Connect your TMDB API token to begin.");status.textContent="Add your free TMDB Read Access Token in API settings.";return}
+ grid.innerHTML='<div class="empty"><div class="spinner"></div><p>Loading titles…</p></div>';
+ try{
+ let path;
+ if(kind==="watchlist"){render(watch);return}
+ if(list==="trending"||kind==="all")path=`/trending/${kind==="tv"?"tv":kind==="movie"?"movie":"all"}/week?language=en-US`;
+ else if(list==="upcoming"&&kind==="movie")path="/movie/upcoming?region=US&language=en-US";
+ else path=`/${kind}/${list}?language=en-US&region=US`;
+ const data=await request(path);results=data.results||[];render(results);status.textContent=`Showing ${results.length} titles from The Movie Database.`;
+ }catch(e){empty(e.message);status.textContent=e.message}
+}
+function render(items){grid.innerHTML="";if(!items.length){empty("Nothing to show yet.");return}
+ items.forEach(x=>{const k=x.kind||x.media_type||kind;const name=titleOf(x,k),year=yearOf(x,k);let el=document.createElement("article");el.className="item";
+ el.innerHTML=`<div class="cover">${x.poster_path?`<img loading="lazy" src="${IMG+x.poster_path}" alt="">`:`<div class="no-poster">${esc(name)}</div>`}</div><h3>${esc(name)}</h3><div class="meta">${esc(year||"Release date unknown")} · ${k==="tv"?"TV":"Movie"}</div>`;
+ el.addEventListener("click",()=>detail(x,k));grid.appendChild(el)})}
+async function detail(x,k){const id=x.id;$("#modal").classList.remove("hidden");$("#modalContent").innerHTML='<div class="spinner"></div>';
+ try{let d=await request(`/${k}/${id}?language=en-US`);let providers={};try{providers=await request(`/${k}/${id}/watch/providers`)}catch{}
+ const country=($("#region").value||"US"),p=providers.results?.[country]||{},available=[...(p.flatrate||[]),...(p.free||[]),...(p.ads||[]),...(p.rent||[]),...(p.buy||[])];let unique=[...new Map(available.map(a=>[a.provider_id,a])).values()];
+ let saved=watch.some(w=>w.id===id&&w.kind===k);
+ $("#modalContent").innerHTML=`<div class="detail">${d.poster_path?`<img src="${IMG+d.poster_path}">`:""}<div><p class="eyebrow">${k==="tv"?"TV SERIES":"MOVIE"} · ${esc(yearOf(d,k))}</p><h2>${esc(titleOf(d,k))}</h2><div class="meta">${esc((d.genres||[]).map(g=>g.name).join(" · "))} ${d.vote_average?`· ★ ${d.vote_average.toFixed(1)}/10`:""}</div><p>${esc(d.overview||"No description available.")}</p><h3>Where to watch in ${country}</h3><div class="providers">${unique.length?unique.map(a=>`<span class="provider">${esc(a.provider_name)}</span>`).join(""):"No provider data available for this title and region."}</div><p class="small">Provider data via TMDB and JustWatch. Availability may change. Check the provider's app for current access.</p><div class="button-row"><button class="primary" id="saveTitle">${saved?"Remove from My List":"Add to My List"}</button><a href="https://www.themoviedb.org/${k}/${id}" target="_blank" rel="noopener">More details on TMDB ↗</a></div></div></div>`;
+ $("#saveTitle").onclick=()=>{if(saved)watch=watch.filter(w=>!(w.id===id&&w.kind===k));else watch.unshift({id,kind:k,title:titleOf(d,k),year:yearOf(d,k),poster_path:d.poster_path,overview:d.overview});localStorage.setItem("cineai_watchlist",JSON.stringify(watch));updateCount();detail(x,k);};
+ }catch(e){$("#modalContent").textContent=e.message}}
+$("#settingsBtn").onclick=()=>$("#settings").classList.remove("hidden");$("#closeSettings").onclick=()=>$("#settings").classList.add("hidden");$("#closeModal").onclick=()=>$("#modal").classList.add("hidden");
+$("#apiToken").value=token;$("#defaultRegion").value=localStorage.getItem("cineai_region")||"US";$("#region").value=$("#defaultRegion").value;
+$("#saveSettings").onclick=()=>{token=$("#apiToken").value.trim();localStorage.setItem("cineai_tmdb_token",token);localStorage.setItem("cineai_region",$("#defaultRegion").value);$("#region").value=$("#defaultRegion").value;$("#settings").classList.add("hidden");load()};
+$("#region").onchange=()=>{localStorage.setItem("cineai_region",$("#region").value);load()};
+document.querySelectorAll(".tab").forEach(b=>b.onclick=()=>{document.querySelectorAll(".tab").forEach(t=>t.classList.remove("active"));b.classList.add("active");kind=b.dataset.kind;list=kind==="all"?"trending":"popular";$("#sectionTitle").textContent=kind==="watchlist"?"My Watchlist":kind==="all"?"Trending now":kind==="tv"?"Popular TV shows":"Popular movies";$("#filters").style.display=kind==="watchlist"?"none":"flex";load()});
+document.querySelectorAll(".chip").forEach(b=>b.onclick=()=>{document.querySelectorAll(".chip").forEach(c=>c.classList.remove("selected"));b.classList.add("selected");list=b.dataset.list;load()});
+async function search(){let q=$("#searchInput").value.trim();if(!q)return;if(!token){$("#settings").classList.remove("hidden");return}grid.innerHTML='<div class="empty"><div class="spinner"></div><p>Searching…</p></div>';try{let d=await request(`/search/multi?query=${encodeURIComponent(q)}&include_adult=false&language=en-US&page=1`);results=(d.results||[]).filter(x=>["movie","tv"].includes(x.media_type));render(results);$("#sectionTitle").textContent=`Search: ${q}`;$("#filters").style.display="none"}catch(e){empty(e.message)}}
+$("#searchBtn").onclick=search;$("#searchInput").addEventListener("keydown",e=>{if(e.key==="Enter")search()});$("#watchlistBtn").onclick=()=>{document.querySelector('[data-kind="watchlist"]').click()};updateCount();if(token)load();
+if("serviceWorker"in navigator)window.addEventListener("load",()=>navigator.serviceWorker.register("service-worker.js").catch(()=>{}));
+// Local creative drafting tools (demo generation; no external AI service).
+document.querySelectorAll(".tab").forEach(b=>b.addEventListener("click",()=>{
+ const studio=b.dataset.kind==="studio";
+ $("#studioPanel").classList.toggle("hidden",!studio);
+ $("#sectionTitle").parentElement.parentElement.style.display=studio?"none":"flex";
+ $("#filters").style.display=studio||kind==="watchlist"?"none":"flex";
+ if(studio){grid.classList.add("hidden");$("#studioPanel").scrollIntoView({behavior:"smooth",block:"start"});}
+ else {grid.classList.remove("hidden");}
+}));
+$("#generateIdea").onclick=()=>{
+ const idea=$("#ideaInput").value.trim(),type=$("#ideaType").value,out=$("#ideaOutput");
+ if(!idea){out.classList.remove("hidden");out.textContent="Add a starting idea first.";return}
+ const heading={concept:"Movie concept",character:"Character profile",scene:"Scene outline",trailer:"Trailer script"}[type];
+ let body="";
+ if(type==="concept")body=`Title: ${idea.split(/[.!?]/)[0].slice(0,48)||"The Unknown"}\\n\\nPremise: ${idea}\\n\\nStory direction: The protagonist discovers that the mystery is connected to a choice they made long ago. As the stakes grow, they must decide what they are willing to risk to uncover the truth.\\n\\nTone: Cinematic, suspenseful, emotional.\\n\\nNext step: Define the main character, the central conflict, and the ending.`;
+ if(type==="character")body=`Name: [Choose a name]\\nRole: Central character\\nBackground: Someone whose life is changed by this idea: ${idea}\\nStrength: Observant and determined.\\nFlaw: Hesitates when the consequences affect people they care about.\\nGoal: Discover what is really happening.\\nCharacter arc: Learns that courage means making difficult choices.`;
+ if(type==="scene")body=`Scene 1 — The Setup\\nEstablish the world and introduce: ${idea}\\n\\nScene 2 — The Discovery\\nThe protagonist finds evidence that changes their understanding.\\n\\nScene 3 — The Complication\\nA new obstacle forces the characters to work together.\\n\\nScene 4 — The Turning Point\\nA revelation changes the plan.\\n\\nScene 5 — The Hook\\nEnd with a meaningful choice or unanswered question.`;
+ if(type==="trailer")body=`[OPEN — quiet establishing shots]\\nNARRATOR: Every mystery begins somewhere…\\n\\n[BUILD — quick glimpses of the central conflict]\\nON SCREEN: ${idea}\\n\\n[PAUSE — one striking reveal]\\nCHARACTER: “We were never supposed to find this.”\\n\\n[FINAL BUILD — music rises]\\nTITLE CARD: [YOUR MOVIE TITLE]\\nCOMING SOON`;
+ out.innerHTML=`<h3>${heading} — Draft</h3><pre>${esc(body)}</pre><p class="small">This is an offline starter draft, not output from a live AI model or video generator.</p><button id="copyDraft" class="ghost">Copy draft</button>`;out.classList.remove("hidden");
+ $("#copyDraft").onclick=()=>navigator.clipboard?.writeText(body);
+};

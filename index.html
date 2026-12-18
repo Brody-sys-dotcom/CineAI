@@ -1,112 +1,32 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#101018">
-  <meta name="apple-mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-  <meta name="apple-mobile-web-app-title" content="CineAI">
-  <link rel="manifest" href="./manifest.json">
-  <link rel="apple-touch-icon" href="./icon-180.png">
-  <title>CineAI — Your Movie Universe</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="./styles.css">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#100d1d"><meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="CineAI">
+<link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icon-180.png">
+<link rel="stylesheet" href="styles.css"><title>CineAI — Discover your next watch</title>
 </head>
 <body>
-  <div class="app-shell">
-    <aside class="sidebar">
-      <a class="brand" href="#" data-view="home"><span class="brand-mark">C</span><span>Cine<span class="accent">AI</span></span></a>
-      <div class="side-label">WORKSPACE</div>
-      <nav>
-        <button class="nav-item active" data-view="home"><span>⌂</span> Discover</button>
-        <button class="nav-item" data-view="studio"><span>✦</span> AI Studio</button>
-        <button class="nav-item" data-view="watchlist"><span>▤</span> My Watchlist <b id="watch-count">0</b></button>
-        <button class="nav-item" data-view="universe"><span>◎</span> My Universe</button>
-      </nav>
-      <div class="sidebar-bottom">
-        <div class="mini-card">
-          <span class="mini-icon">✧</span>
-          <strong>Your next story starts here.</strong>
-          <p>Turn a simple idea into a cinematic world.</p>
-          <button class="small-button" data-view="studio">Open AI Studio <span>↗</span></button>
-        </div>
-        <div class="profile"><div class="avatar">B</div><div><strong>Movie Maker</strong><small>Personal workspace</small></div><span class="dots">•••</span></div>
-      </div>
-    </aside>
-
-    <main class="main">
-      <header class="topbar">
-        <div class="mobile-brand"><span class="brand-mark">C</span> Cine<span class="accent">AI</span></div>
-        <div class="breadcrumb" id="breadcrumb">Discover <span>/</span> Home</div>
-        <div class="top-actions"><span class="status-dot"></span><span class="status-text">Studio ready</span><button class="icon-button" id="help-btn" title="About CineAI">?</button></div>
-      </header>
-
-      <section class="view active" id="view-home">
-        <div class="hero">
-          <div class="hero-copy">
-            <div class="eyebrow"><span class="sparkle">✦</span> YOUR PERSONAL MOVIE UNIVERSE</div>
-            <h1>Every great story<br>starts with <span class="gradient-text">an idea.</span></h1>
-            <p>Discover your next favorite film, or step behind the camera and create something original with AI.</p>
-            <div class="hero-actions"><button class="primary-button" data-view="studio">✦ Create with AI</button><button class="ghost-button" id="explore-btn">Explore movies <span>↓</span></button></div>
-          </div>
-          <div class="hero-art">
-            <div class="poster-stack">
-              <div class="poster poster-back"><span>THE<br>LAST<br>FRONTIER</span><small>A CINEMATIC JOURNEY</small></div>
-              <div class="poster poster-front"><div class="poster-sun"></div><span>BEYOND<br>THE<br>STARS</span><small>AN ORIGINAL CINEAI CONCEPT</small></div>
-            </div>
-            <div class="floating-chip chip-one">✦ AI STORY BUILDER</div><div class="floating-chip chip-two">◉ YOUR NEXT FAVORITE</div>
-          </div>
-        </div>
-
-        <div class="section-head" id="movies-section"><div><div class="eyebrow">HANDPICKED FOR MOVIE LOVERS</div><h2>Explore the collection</h2><p class="muted">A sample catalog to get your CineAI workspace started.</p></div><div class="search-wrap"><span>⌕</span><input id="movie-search" placeholder="Search titles or genres..." aria-label="Search movies"></div></div>
-        <div class="filter-row" id="filters"><button class="filter active" data-filter="All">All titles</button><button class="filter" data-filter="Sci-Fi">Sci-Fi</button><button class="filter" data-filter="Adventure">Adventure</button><button class="filter" data-filter="Animation">Animation</button><button class="filter" data-filter="Drama">Drama</button></div>
-        <div class="movie-grid" id="movie-grid"></div>
-      </section>
-
-      <section class="view" id="view-studio">
-        <div class="page-heading"><div class="eyebrow">CREATIVE COMMAND CENTER</div><h1>AI <span class="gradient-text">Studio</span></h1><p>Build a story from the first spark to the final poster concept.</p></div>
-        <div class="studio-layout">
-          <div class="studio-tools">
-            <button class="tool-card selected" data-task="movie concept"><span class="tool-icon purple">✦</span><span><strong>Movie concept</strong><small>Title, logline, plot and genre</small></span><span class="arrow">↗</span></button>
-            <button class="tool-card" data-task="character profiles"><span class="tool-icon blue">♙</span><span><strong>Character creator</strong><small>Heroes, villains and relationships</small></span><span class="arrow">↗</span></button>
-            <button class="tool-card" data-task="scene outline"><span class="tool-icon orange">▧</span><span><strong>Scene builder</strong><small>Plan a cinematic sequence</small></span><span class="arrow">↗</span></button>
-            <button class="tool-card" data-task="trailer script"><span class="tool-icon pink">▶</span><span><strong>Trailer writer</strong><small>Voiceover, beats and taglines</small></span><span class="arrow">↗</span></button>
-            <button class="tool-card" data-task="movie poster prompt"><span class="tool-icon green">▣</span><span><strong>Poster concept</strong><small>Create a visual prompt for a poster</small></span><span class="arrow">↗</span></button>
-            <button class="tool-card" data-task="cinematic universe plan"><span class="tool-icon gold">◎</span><span><strong>Universe builder</strong><small>Connect films, timelines and lore</small></span><span class="arrow">↗</span></button>
-          </div>
-          <div class="generator-panel">
-            <div class="panel-top"><div><span class="live-dot"></span> CREATIVE GENERATOR</div><span class="model-pill">CINEAI ASSIST</span></div>
-            <label for="creative-prompt" id="prompt-label">Describe your movie idea</label>
-            <textarea id="creative-prompt" rows="6" placeholder="A mysterious forest appears overnight outside a quiet town. A teenager discovers that the trees remember every person who has ever entered..."></textarea>
-            <div class="prompt-hint">Tip: Include a setting, a main character, and the kind of feeling you want.</div>
-            <div class="generator-actions"><button class="secondary-button" id="surprise-btn">↻ Surprise me</button><button class="primary-button" id="generate-btn">✦ Generate <span>→</span></button></div>
-            <div class="result-area" id="result-area"><div class="empty-result"><div class="empty-orb">✧</div><strong>Your next big idea goes here.</strong><p>Choose a creative tool, enter a brief, and generate your first draft.</p></div></div>
-          </div>
-        </div>
-      </section>
-
-      <section class="view" id="view-watchlist">
-        <div class="page-heading"><div class="eyebrow">SAVED FOR LATER</div><h1>My <span class="gradient-text">Watchlist</span></h1><p>Keep track of the movies you want to watch.</p></div>
-        <div class="movie-grid" id="watch-grid"></div>
-        <div class="empty-state" id="watch-empty"><div class="empty-orb">▤</div><h3>Your watchlist is empty</h3><p>Save a movie from Discover and it will show up here.</p><button class="primary-button" data-view="home">Browse movies</button></div>
-      </section>
-
-      <section class="view" id="view-universe">
-        <div class="page-heading"><div class="eyebrow">YOUR ORIGINAL WORLDS</div><h1>My <span class="gradient-text">Universe</span></h1><p>Save your concepts and develop them into connected stories.</p></div>
-        <div class="universe-card"><div class="universe-symbol">◎</div><div><h3>Your universe is waiting.</h3><p>Generate a movie concept in AI Studio, then save it here to start building your own cinematic universe.</p><button class="primary-button" data-view="studio">Create your first concept</button></div></div>
-        <div id="universe-list" class="universe-list"></div>
-      </section>
-
-      <footer><span>© 2026 CineAI</span><span>Made for storytellers <b>✦</b></span><span>Prototype · Demo movie catalog</span></footer>
-    </main>
-  </div>
-  <div class="toast" id="toast" role="status"></div>
-  <dialog id="movie-dialog" class="movie-dialog"><button class="close-dialog" id="close-dialog">×</button><div id="dialog-content"></div></dialog>
-  <dialog id="help-dialog" class="help-dialog"><button class="close-dialog" id="close-help">×</button><div class="eyebrow">ABOUT THIS APP</div><h2>Cine<span class="accent">AI</span></h2><p>CineAI is an all-in-one movie discovery and creative-studio prototype. The included movie catalog is sample data, not a live streaming library.</p><p>AI generation requires your own API key configured on the server. Movie posters are stylized CSS artwork, not official film posters.</p></dialog>
-  <script src="./app.js"></script>
-  <script>if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("./service-worker.js").catch(()=>{}));}</script>
-</body>
-</html>
+<header class="top"><a class="brand" href="#"><span class="mark">C</span><span>Cine<span>AI</span></span></a>
+<div class="top-actions"><button id="settingsBtn" class="ghost">API settings</button><button id="watchlistBtn" class="ghost">My list <b id="listCount">0</b></button></div></header>
+<main>
+<section class="hero"><div class="hero-copy"><p class="eyebrow">YOUR PERSONAL ENTERTAINMENT GUIDE</p><h1>Find your next<br><em>favorite story.</em></h1><p>Explore movies and TV series, discover where to watch, and build your own watchlist.</p>
+<div class="search"><span>⌕</span><input id="searchInput" placeholder="Search movies, shows, people…" autocomplete="off"><button id="searchBtn">Search</button></div>
+<p id="status" class="status">Connect a free TMDB API key in API settings to load the live catalog.</p></div><div class="hero-art"><div class="orbit o1"></div><div class="orbit o2"></div><div class="poster-stack"><div class="poster p1">CINEMA<br><small>BEYOND</small></div><div class="poster p2">NEW<br>WORLDS</div><div class="poster p3">NEXT<br>CHAPTER</div></div></div></section>
+<nav class="tabs"><button class="tab active" data-kind="movie">Movies</button><button class="tab" data-kind="tv">TV Shows</button><button class="tab" data-kind="all">Trending</button><button class="tab" data-kind="watchlist">My Watchlist</button><button class="tab" data-kind="studio">AI Studio</button></nav>
+<section id="studioPanel" class="studio-panel hidden">
+<p class="eyebrow">CREATE SOMETHING ORIGINAL</p><h2>AI Story Studio</h2>
+<p class="studio-intro">Turn a starting idea into a movie concept, character, or scene outline. This built-in writing tool works locally; it does not generate video.</p>
+<label for="ideaType">What are you creating?</label><select id="ideaType"><option value="concept">Movie concept</option><option value="character">Character profile</option><option value="scene">Scene outline</option><option value="trailer">Trailer script</option></select>
+<label for="ideaInput">Your idea</label><textarea id="ideaInput" placeholder="Example: An explorer discovers a hidden city beneath an icy moon…"></textarea>
+<button id="generateIdea" class="primary">Create draft</button><div id="ideaOutput" class="idea-output hidden"></div>
+</section>
+<section class="section-head"><div><p class="eyebrow">EXPLORE</p><h2 id="sectionTitle">Popular movies</h2></div><select id="region"><option value="US">United States</option><option value="CA">Canada</option><option value="GB">United Kingdom</option><option value="AU">Australia</option></select></section>
+<div id="filters" class="filters"><button class="chip selected" data-list="popular">Popular</button><button class="chip" data-list="trending">Trending</button><button class="chip" data-list="top_rated">Top rated</button><button class="chip" data-list="upcoming">Coming soon</button></div>
+<section id="grid" class="grid"><div class="empty"><div class="spinner"></div><h3>Ready when you are</h3><p>Add your TMDB API key to load a live catalog of movies and series.</p></div></section>
+<section class="credits"><b>About the catalog</b><p>This product uses the TMDB API but is not endorsed or certified by TMDB. Streaming availability is supplied through TMDB/JustWatch where available. Availability and links vary by country. CineAI does not host or stream films.</p></section>
+</main>
+<div id="modal" class="modal hidden"><div class="modal-card"><button class="close" id="closeModal">×</button><div id="modalContent"></div></div></div>
+<div id="settings" class="modal hidden"><div class="modal-card settings-card"><button class="close" id="closeSettings">×</button><p class="eyebrow">CONNECT YOUR CATALOG</p><h2>TMDB API settings</h2><p>TMDB provides movie, TV, poster, and provider data. For non-commercial personal use, its API is free subject to its terms and attribution rules.</p><label for="apiToken">TMDB Read Access Token</label><textarea id="apiToken" placeholder="Paste your TMDB API Read Access Token here"></textarea><label for="defaultRegion">Country for streaming availability</label><select id="defaultRegion"><option value="US">United States</option><option value="CA">Canada</option><option value="GB">United Kingdom</option><option value="AU">Australia</option></select><div class="button-row"><button id="saveSettings" class="primary">Save on this device</button><a target="_blank" rel="noopener" href="https://www.themoviedb.org/settings/api">Get a TMDB API key</a></div><p class="small">Your token is stored only in this browser on this device. Do not paste it into GitHub files or share it with anyone. TMDB's API registration may be easier on a computer.</p></div></div>
+<script src="app.js"></script></body></html>
